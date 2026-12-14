@@ -623,11 +623,125 @@ export type RemoveBackgroundRequest = {
 
 export type RemoveBackgroundResponse = {
     /**
-     * Image id — the cutout is stored as `<id>.png`, the preview as `<id>-preview.jpg`.
+     * Image id — the cutout is stored as `<id>.png`, the preview as `<id>-preview.png`.
      */
     id: string;
     /**
-     * Signed URL of the preview (cutout flattened onto a transparency checkerboard).
+     * Signed URL of the preview (`<id>-preview.png`, the transparent cutout).
+     */
+    previewUrl: string;
+};
+
+export type RemoveWatermarkRequest = {
+    /**
+     * Image to remove watermarks from (png, jpg, webp or heic, ≤ 10 MB).
+     */
+    file: Blob | File;
+};
+
+export type RemoveWatermarkResponse = {
+    /**
+     * Image id — the result is stored as `<id>.png`, the preview as `<id>-preview.png`.
+     */
+    id: string;
+    /**
+     * Signed URL of the preview (`<id>-preview.png`, the image without watermarks).
+     */
+    previewUrl: string;
+};
+
+export type EnhanceImageRequest = {
+    /**
+     * Image to enhance, e.g. a noisy or damaged old photo (png, jpg, webp or heic, ≤ 10 MB).
+     */
+    file: Blob | File;
+};
+
+export type EnhanceImageResponse = {
+    /**
+     * Image id — the result is stored as `<id>.png`, the preview as `<id>-preview.png`.
+     */
+    id: string;
+    /**
+     * Signed URL of the preview (`<id>-preview.png`, the enhanced image).
+     */
+    previewUrl: string;
+};
+
+export type UpscaleImageRequest = {
+    /**
+     * Low-resolution image to upscale (png, jpg, webp or heic, ≤ 10 MB, aspect ratio between 1:3 and 3:1).
+     */
+    file: Blob | File;
+};
+
+export type UpscaleImageResponse = {
+    /**
+     * Image id — the result is stored as `<id>.png`, the preview as `<id>-preview.png`.
+     */
+    id: string;
+    /**
+     * Signed URL of the preview (`<id>-preview.png`, the upscaled image).
+     */
+    previewUrl: string;
+    /**
+     * Width of the upscaled image in pixels.
+     */
+    width: number;
+    /**
+     * Height of the upscaled image in pixels.
+     */
+    height: number;
+};
+
+export type CompressImageRequest = {
+    /**
+     * Image to compress (jpg, png, svg or gif, ≤ 10 MB).
+     */
+    file: Blob | File;
+};
+
+export type CompressImageResponse = {
+    /**
+     * Image id — the result is stored as `<id>.<ext>`, the preview as `<id>-preview.<ext>` (same format as the upload).
+     */
+    id: string;
+    /**
+     * Signed URL of the preview (`<id>-preview.<ext>`, the compressed image).
+     */
+    previewUrl: string;
+    /**
+     * Format of the compressed image — always the upload format.
+     */
+    mimeType: string;
+    /**
+     * Upload size in bytes.
+     */
+    originalSize: number;
+    /**
+     * Compressed size in bytes. Equals originalSize when the file could not be made smaller.
+     */
+    compressedSize: number;
+};
+
+export type MagicEraserRequest = {
+    /**
+     * Image to erase from (png, jpg, webp or heic, ≤ 10 MB).
+     */
+    file: Blob | File;
+    /**
+     * JSON array of circles to erase, e.g. brush strokes sampled as points. All values are fractions of the displayed image (0–1): `x` and `radius` of its width, `y` of its height. 1–500 spots.
+     */
+    spots: string;
+};
+
+export type MagicEraserResponse = {
+    /**
+     * Image id — the result is stored as `<id>.png`, the preview as `<id>-preview.png`.
+     */
+    id: string;
+    /**
+     * Signed URL of the preview (`<id>-preview.png`, the image with the spots erased).
      */
     previewUrl: string;
 };
@@ -1071,3 +1185,68 @@ export type PlatformPublicControllerRemoveBackgroundResponses = {
 };
 
 export type PlatformPublicControllerRemoveBackgroundResponse = PlatformPublicControllerRemoveBackgroundResponses[keyof PlatformPublicControllerRemoveBackgroundResponses];
+
+export type PlatformPublicControllerRemoveWatermarkData = {
+    body: RemoveWatermarkRequest;
+    path?: never;
+    query?: never;
+    url: '/public-platform/remove-watermark';
+};
+
+export type PlatformPublicControllerRemoveWatermarkResponses = {
+    200: RemoveWatermarkResponse;
+};
+
+export type PlatformPublicControllerRemoveWatermarkResponse = PlatformPublicControllerRemoveWatermarkResponses[keyof PlatformPublicControllerRemoveWatermarkResponses];
+
+export type PlatformPublicControllerEnhanceImageData = {
+    body: EnhanceImageRequest;
+    path?: never;
+    query?: never;
+    url: '/public-platform/enhance-image';
+};
+
+export type PlatformPublicControllerEnhanceImageResponses = {
+    200: EnhanceImageResponse;
+};
+
+export type PlatformPublicControllerEnhanceImageResponse = PlatformPublicControllerEnhanceImageResponses[keyof PlatformPublicControllerEnhanceImageResponses];
+
+export type PlatformPublicControllerUpscaleImageData = {
+    body: UpscaleImageRequest;
+    path?: never;
+    query?: never;
+    url: '/public-platform/upscale-image';
+};
+
+export type PlatformPublicControllerUpscaleImageResponses = {
+    200: UpscaleImageResponse;
+};
+
+export type PlatformPublicControllerUpscaleImageResponse = PlatformPublicControllerUpscaleImageResponses[keyof PlatformPublicControllerUpscaleImageResponses];
+
+export type PlatformPublicControllerCompressImageData = {
+    body: CompressImageRequest;
+    path?: never;
+    query?: never;
+    url: '/public-platform/compress-image';
+};
+
+export type PlatformPublicControllerCompressImageResponses = {
+    200: CompressImageResponse;
+};
+
+export type PlatformPublicControllerCompressImageResponse = PlatformPublicControllerCompressImageResponses[keyof PlatformPublicControllerCompressImageResponses];
+
+export type PlatformPublicControllerMagicEraserData = {
+    body: MagicEraserRequest;
+    path?: never;
+    query?: never;
+    url: '/public-platform/magic-eraser';
+};
+
+export type PlatformPublicControllerMagicEraserResponses = {
+    200: MagicEraserResponse;
+};
+
+export type PlatformPublicControllerMagicEraserResponse = PlatformPublicControllerMagicEraserResponses[keyof PlatformPublicControllerMagicEraserResponses];
