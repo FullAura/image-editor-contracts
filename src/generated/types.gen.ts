@@ -52,6 +52,28 @@ export type ResetPasswordResponse = {
     expiresAt: number;
 };
 
+export type SocialLoginRequest = {
+    provider: 'google' | 'facebook' | 'apple' | 'microsoft';
+    redirectTo: string;
+};
+
+export type SocialLoginResponse = {
+    url: string;
+};
+
+export type VerifyOtpRequest = {
+    /**
+     * Token hash from the magic link
+     */
+    tokenHash: string;
+};
+
+export type VerifyOtpResponse = {
+    accessToken: string;
+    refreshToken: string;
+    expiresAt: number;
+};
+
 export type UserProfile = {
     id: string;
     email: string;
@@ -850,6 +872,32 @@ export type AuthPublicControllerResetPasswordResponses = {
 };
 
 export type AuthPublicControllerResetPasswordResponse = AuthPublicControllerResetPasswordResponses[keyof AuthPublicControllerResetPasswordResponses];
+
+export type AuthPublicControllerSocialLoginData = {
+    body: SocialLoginRequest;
+    path?: never;
+    query?: never;
+    url: '/public-auth/social-login';
+};
+
+export type AuthPublicControllerSocialLoginResponses = {
+    200: SocialLoginResponse;
+};
+
+export type AuthPublicControllerSocialLoginResponse = AuthPublicControllerSocialLoginResponses[keyof AuthPublicControllerSocialLoginResponses];
+
+export type AuthPublicControllerVerifyOtpData = {
+    body: VerifyOtpRequest;
+    path?: never;
+    query?: never;
+    url: '/public-auth/verify-otp';
+};
+
+export type AuthPublicControllerVerifyOtpResponses = {
+    200: VerifyOtpResponse;
+};
+
+export type AuthPublicControllerVerifyOtpResponse = AuthPublicControllerVerifyOtpResponses[keyof AuthPublicControllerVerifyOtpResponses];
 
 export type AuthPrivateControllerGetProfileData = {
     body?: never;
