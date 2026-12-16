@@ -606,14 +606,6 @@ export type BackfillResponse = {
     events: Array<string>;
 };
 
-export type UserSettingsResponse = {
-    tier: 'free' | 'premium';
-};
-
-export type SelectUserSettingsRequest = {
-    [key: string]: unknown;
-};
-
 export type RemoveBackgroundRequest = {
     /**
      * Image to cut out (png, jpg, webp or heic, ≤ 10 MB).
@@ -744,6 +736,41 @@ export type MagicEraserResponse = {
      * Signed URL of the preview (`<id>-preview.png`, the image with the spots erased).
      */
     previewUrl: string;
+};
+
+export type ImageItem = {
+    id: string;
+    /**
+     * Tool that produced the image.
+     */
+    type: 'remove-background' | 'image-upscale' | 'image-enhancement' | 'magic-eraser' | 'watermark-remover' | 'resize-image';
+    /**
+     * Supabase Storage object id of the result file.
+     */
+    fileId: string;
+    /**
+     * The result file's path in the `images` bucket.
+     */
+    filePath: string;
+    /**
+     * Signed URL of the result file, valid for 1 hour; null if the file no longer exists.
+     */
+    url: string | null;
+    createdAt: string;
+};
+
+export type ListImagesResponse = {
+    /**
+     * Newest first.
+     */
+    images: Array<ImageItem>;
+    page: number;
+    limit: number;
+    /**
+     * Total number of the user's images across all pages.
+     */
+    total: number;
+    totalPages: number;
 };
 
 export type AppControllerGetData = {
@@ -1147,32 +1174,6 @@ export type AnalyticsPublicControllerBackfillResponses = {
 
 export type AnalyticsPublicControllerBackfillResponse = AnalyticsPublicControllerBackfillResponses[keyof AnalyticsPublicControllerBackfillResponses];
 
-export type UserPrivateControllerGetUserModelData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/private-user/settings';
-};
-
-export type UserPrivateControllerGetUserModelResponses = {
-    200: UserSettingsResponse;
-};
-
-export type UserPrivateControllerGetUserModelResponse = UserPrivateControllerGetUserModelResponses[keyof UserPrivateControllerGetUserModelResponses];
-
-export type UserPrivateControllerSelectUserModelData = {
-    body: SelectUserSettingsRequest;
-    path?: never;
-    query?: never;
-    url: '/private-user/settings';
-};
-
-export type UserPrivateControllerSelectUserModelResponses = {
-    200: UserSettingsResponse;
-};
-
-export type UserPrivateControllerSelectUserModelResponse = UserPrivateControllerSelectUserModelResponses[keyof UserPrivateControllerSelectUserModelResponses];
-
 export type PlatformPublicControllerRemoveBackgroundData = {
     body: RemoveBackgroundRequest;
     path?: never;
@@ -1250,3 +1251,103 @@ export type PlatformPublicControllerMagicEraserResponses = {
 };
 
 export type PlatformPublicControllerMagicEraserResponse = PlatformPublicControllerMagicEraserResponses[keyof PlatformPublicControllerMagicEraserResponses];
+
+export type PlatformPrivateControllerListImagesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page number, starting at 1.
+         */
+        page?: number;
+        /**
+         * Images per page.
+         */
+        limit?: number;
+    };
+    url: '/private-platform/list-images';
+};
+
+export type PlatformPrivateControllerListImagesResponses = {
+    200: ListImagesResponse;
+};
+
+export type PlatformPrivateControllerListImagesResponse = PlatformPrivateControllerListImagesResponses[keyof PlatformPrivateControllerListImagesResponses];
+
+export type PlatformPrivateControllerRemoveBackgroundData = {
+    body: RemoveBackgroundRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/remove-background';
+};
+
+export type PlatformPrivateControllerRemoveBackgroundResponses = {
+    200: RemoveBackgroundResponse;
+};
+
+export type PlatformPrivateControllerRemoveBackgroundResponse = PlatformPrivateControllerRemoveBackgroundResponses[keyof PlatformPrivateControllerRemoveBackgroundResponses];
+
+export type PlatformPrivateControllerRemoveWatermarkData = {
+    body: RemoveWatermarkRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/remove-watermark';
+};
+
+export type PlatformPrivateControllerRemoveWatermarkResponses = {
+    200: RemoveWatermarkResponse;
+};
+
+export type PlatformPrivateControllerRemoveWatermarkResponse = PlatformPrivateControllerRemoveWatermarkResponses[keyof PlatformPrivateControllerRemoveWatermarkResponses];
+
+export type PlatformPrivateControllerEnhanceImageData = {
+    body: EnhanceImageRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/enhance-image';
+};
+
+export type PlatformPrivateControllerEnhanceImageResponses = {
+    200: EnhanceImageResponse;
+};
+
+export type PlatformPrivateControllerEnhanceImageResponse = PlatformPrivateControllerEnhanceImageResponses[keyof PlatformPrivateControllerEnhanceImageResponses];
+
+export type PlatformPrivateControllerUpscaleImageData = {
+    body: UpscaleImageRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/upscale-image';
+};
+
+export type PlatformPrivateControllerUpscaleImageResponses = {
+    200: UpscaleImageResponse;
+};
+
+export type PlatformPrivateControllerUpscaleImageResponse = PlatformPrivateControllerUpscaleImageResponses[keyof PlatformPrivateControllerUpscaleImageResponses];
+
+export type PlatformPrivateControllerCompressImageData = {
+    body: CompressImageRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/compress-image';
+};
+
+export type PlatformPrivateControllerCompressImageResponses = {
+    200: CompressImageResponse;
+};
+
+export type PlatformPrivateControllerCompressImageResponse = PlatformPrivateControllerCompressImageResponses[keyof PlatformPrivateControllerCompressImageResponses];
+
+export type PlatformPrivateControllerMagicEraserData = {
+    body: MagicEraserRequest;
+    path?: never;
+    query?: never;
+    url: '/private-platform/magic-eraser';
+};
+
+export type PlatformPrivateControllerMagicEraserResponses = {
+    200: MagicEraserResponse;
+};
+
+export type PlatformPrivateControllerMagicEraserResponse = PlatformPrivateControllerMagicEraserResponses[keyof PlatformPrivateControllerMagicEraserResponses];
