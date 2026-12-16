@@ -1264,6 +1264,10 @@ export type PlatformPrivateControllerListImagesData = {
          * Images per page.
          */
         limit?: number;
+        /**
+         * Only images made by this tool. Omit for all.
+         */
+        type?: 'remove-background' | 'image-upscale' | 'image-enhancement' | 'magic-eraser' | 'watermark-remover' | 'resize-image';
     };
     url: '/private-platform/list-images';
 };
