@@ -803,6 +803,10 @@ export type ListImagesResponse = {
     totalPages: number;
 };
 
+export type DeleteImageResponse = {
+    success: boolean;
+};
+
 export type AppControllerGetData = {
     body?: never;
     path?: never;
@@ -1337,6 +1341,24 @@ export type PlatformPrivateControllerListImagesResponses = {
 };
 
 export type PlatformPrivateControllerListImagesResponse = PlatformPrivateControllerListImagesResponses[keyof PlatformPrivateControllerListImagesResponses];
+
+export type PlatformPrivateControllerDeleteImageData = {
+    body?: never;
+    path: {
+        /**
+         * Id of the image to delete (as returned by list-images).
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/private-platform/images/{id}';
+};
+
+export type PlatformPrivateControllerDeleteImageResponses = {
+    200: DeleteImageResponse;
+};
+
+export type PlatformPrivateControllerDeleteImageResponse = PlatformPrivateControllerDeleteImageResponses[keyof PlatformPrivateControllerDeleteImageResponses];
 
 export type PlatformPrivateControllerRemoveBackgroundData = {
     body: RemoveBackgroundRequest;
