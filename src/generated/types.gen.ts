@@ -304,6 +304,7 @@ export type CreateOrderRequest = {
      */
     splitPayment?: boolean;
     fingerprintId?: string;
+    imageId?: string;
     utmSource?: string;
     affId?: string;
     c1?: string;
@@ -399,6 +400,7 @@ export type ApplePayCreateOrderRequest = {
      */
     splitPayment?: boolean;
     fingerprintId?: string;
+    imageId?: string;
     utmSource?: string;
     affId?: string;
     c1?: string;
@@ -457,6 +459,7 @@ export type GooglePayCreateOrderRequest = {
      */
     splitPayment?: boolean;
     fingerprintId?: string;
+    imageId?: string;
     utmSource?: string;
     affId?: string;
     c1?: string;
@@ -509,6 +512,7 @@ export type PaypalCreateOrderRequest = {
     productId: '82' | '83' | '85' | '86';
     sessionId: string;
     fingerprintId?: string;
+    imageId?: string;
     utmSource?: string;
     affId?: string;
     c1?: string;
@@ -557,6 +561,10 @@ export type PaypalConfirmOrderRequest = {
     productId: '82' | '83' | '85' | '86';
     sessionId?: string;
     couponCode?: string;
+    /**
+     * Guest image to attach to the buyer (`imageId` from the PayPal return URL)
+     */
+    imageId?: string;
     affId?: string;
     c1?: string;
     c2?: string;
@@ -1138,6 +1146,10 @@ export type PaymentsPublicControllerThreedsCallbackData = {
          * '1' split order, '0' not — added by create-order to the return URL
          */
         splitPayment?: string;
+        /**
+         * Guest image to attach to the buyer — added by create-order to the return URL
+         */
+        imageId?: string;
         firstName?: string;
         lastName?: string;
         sid?: string;
